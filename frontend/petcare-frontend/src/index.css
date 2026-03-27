@@ -1,0 +1,118 @@
+/* Smooth transitions everywhere */
+* {
+  transition: all 0.25s ease;
+}
+
+/* Better body look */
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Buttons (GLOBAL STYLE) */
+button {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  background: var(--accent);
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+/* Secondary button */
+button.secondary {
+  background: transparent;
+  color: var(--text-h);
+  border: 1px solid var(--border);
+}
+
+/* Inputs */
+input,
+select {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-bg);
+}
+
+/* Cards (global reusable) */
+.card {
+  background: var(--bg);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+/* Pet card (enhanced) */
+.pet-card {
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+
+.pet-card:hover {
+  transform: translateY(-8px) scale(1.02);
+}
+
+/* Table styling */
+table {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th {
+  background: var(--text-h);
+  color: white;
+}
+
+td {
+  background: var(--bg);
+}
+
+/* Receipt styling */
+#receipt {
+  background: white;
+  color: black;
+  border-radius: 10px;
+}
+
+/* PRINT ONLY RECEIPT */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #receipt,
+  #receipt * {
+    visibility: visible;
+  }
+
+  #receipt {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
